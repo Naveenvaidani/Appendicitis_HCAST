@@ -1,0 +1,14 @@
+{
+  "model_name": "H-CAST v2",
+  "phase": "phase1_aocr",
+  "dataset": "aocr2024",
+  "oof_auc": null,
+  "fold_aucs": {},
+  "conformal": {
+    "alpha": 0.05,
+    "q_hat": 0.15,
+    "confidence_threshold": 0.85,
+    "n_calib": 0
+  },
+  "threshold": 0.5
+}

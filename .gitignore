@@ -1,0 +1,25 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.env
+.DS_Store
+
+# Raw datasets & cached tensors
+data/aocr2024/*.nii
+data/aocr2024/*.nii.gz
+data/aocr2024/*.dcm
+data/aocr2024/*.npy
+data/departmental_cohort/*.nii
+data/departmental_cohort/*.nii.gz
+data/departmental_cohort/*.dcm
+data/departmental_cohort/*.npy
+
+# Large model weights (keep model_registry.json)
+product_deployment/weights/*.pth
+product_deployment/weights/*.pt
+!product_deployment/weights/model_registry.json
+
+# Generated logs
+publication_results/logs/

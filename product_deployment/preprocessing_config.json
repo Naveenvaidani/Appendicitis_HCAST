@@ -1,0 +1,11 @@
+{
+  "in_chans": 12,
+  "target_size": 224,
+  "max_slices": 32,
+  "hu_windows": {
+    "soft_tissue": [-50.0, 350.0],
+    "fat_stranding": [-120.0, -20.0],
+    "appendicolith": [150.0, 1000.0],
+    "micro_air": [-1000.0, -400.0]
+  }
+}

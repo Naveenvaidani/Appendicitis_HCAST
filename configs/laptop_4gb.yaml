@@ -1,0 +1,9 @@
+# Hardware Profile: Laptop 4GB VRAM (e.g. RTX 3050 4GB)
+profile_name: laptop_4gb
+batch_size: 1
+grad_accum: 4
+fp16: true
+grad_checkpointing: true
+num_workers: 0
+pin_memory: false
+empty_cache_per_epoch: true

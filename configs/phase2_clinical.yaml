@@ -1,0 +1,52 @@
+# Phase 2 Configuration: Departmental Cohort (CT + 5 Concepts + ER Labs, Stages 1-6)
+project:
+  name: appendicitis_HCAST
+  phase: phase2_clinical
+  seed: 42
+  num_folds: 5
+
+data:
+  dataset_name: departmental_cohort
+  raw_dir: data/departmental_cohort
+  schema_csv: data/clinical_schema.csv
+  target_size: 224
+  max_slices: 32
+  hu_windows:
+    soft_tissue: [-50.0, 350.0]
+    fat_stranding: [-120.0, -20.0]
+    appendicolith: [150.0, 1000.0]
+    micro_air: [-1000.0, -400.0]
+
+model:
+  in_chans: 12
+  encoder_dim: 1024
+  gru_hidden: 256
+  num_concepts: 5
+  num_clinical_labs: 5
+  pretrained: true
+  use_clinical_fusion: true
+  phase1_weights_dir: product_deployment/weights
+
+training:
+  max_epochs: 200
+  early_stopping:
+    patience: 12
+    min_delta: 0.0005
+    monitor: val_auc
+  lr: 1.0e-4
+  weight_decay: 1.0e-2
+  warmup_epochs: 5
+  ema_decay: 0.999
+  grad_clip_norm: 1.0
+  loss_weights:
+    w_l1: 1.0
+    w_l2: 1.0
+    w_slice: 0.5
+    w_center: 0.2
+    w_coherence: 0.1
+    w_concept: 0.3
+
+output:
+  weights_dir: product_deployment/weights
+  logs_dir: publication_results/logs
+  publication_dir: publication_results

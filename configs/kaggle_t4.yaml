@@ -1,0 +1,11 @@
+# Hardware Profile: Kaggle T4 (16 GB VRAM)
+profile_name: kaggle_t4
+batch_size: 2
+grad_accum: 2
+fp16: true
+grad_checkpointing: false
+num_workers: 2
+pin_memory: true
+empty_cache_per_epoch: true
+kaggle_config_dir_env: KAGGLE_CONFIG_DIR
+use_kagglehub: true
